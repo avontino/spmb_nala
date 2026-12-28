@@ -111,7 +111,7 @@
                                 <div>
 
                                     <div class="text-sm text-green-900 mb-3 space-y-1.5">
-                                        Selamat <strong>{{ $pendaftaran->dataPribadi->nama_lengkap ?? $pendaftaran->user->name }}</strong> asal sekolah <strong>{{ $pendaftaran->dataSekolahAsal->nama_sekolah }}</strong>, Ananda dinyatakan Lolos Seleksi Tahap 1. </p>
+                                        <p>Selamat <strong>{{ $pendaftaran->dataPribadi?->nama_lengkap ?? $pendaftaran->user?->name ?? '-' }}</strong> asal sekolah <strong>{{ $pendaftaran->dataSekolahAsal?->nama_sekolah ?? '-' }}</strong>, Ananda dinyatakan Lolos Seleksi Tahap 1. </p>
                                         <p>Mohon melakukan pembayaran biaya seleksi tahap 2 melalui Virtual Account bank jatim Ananda dengan nomor <strong>{{ $pendaftaran->penerimaan->nomor_va }}</strong>. </p>
                                         <p>Jangan lupa mempersiapkan diri untuk Seleksi Tahap 2 di SMA Negeri Taruna Nala Jawa Timur pada tanggal {{ $tahap2Tanggal }}. </p>
                                         <p>Anda wajib hadir di SMAN Taruna Nala Jawa Timur pada <strong>{{ $pendaftaran->penerimaan->sesi }}</strong>, silahkan membaca panduan pada tautan berikut. </p>
@@ -189,7 +189,7 @@
                                     </div>
                                 </div>
                                 <div class="text-sm text-blue-900 space-y-2">
-                                    <p>Bapak Ibu Orang Tua / Wali Murid dari <strong>{{ $pendaftaran->dataPribadi->nama_lengkap ?? $pendaftaran->user->name }}</strong> dengan nomor pendaftaran <strong>{{ $pendaftaran->nomor_pendaftaran }}</strong>, kami mengundang kehadirannya untuk melaksanakan wawancara berkaitan dengan pendaftaran putra/putrinya di SMAN Taruna Nala Jawa Timur pada:</p>
+                                    <p>Bapak Ibu Orang Tua / Wali Murid dari <strong>{{ $pendaftaran->dataPribadi?->nama_lengkap ?? $pendaftaran->user?->name ?? '-' }}</strong> dengan nomor pendaftaran <strong>{{ $pendaftaran->nomor_pendaftaran }}</strong>, kami mengundang kehadirannya untuk melaksanakan wawancara berkaitan dengan pendaftaran putra/putrinya di SMAN Taruna Nala Jawa Timur pada:</p>
                                     <p class="text-center font-bold text-blue-800 py-3 bg-blue-100 rounded-lg text-base">{{ $pendaftaran->penerimaan->sesi_interview }}</p>
                                     <p>Wawancara hanya diwakili oleh 1 orangtua saja. Setelah sesi wawancara selesai, orangtua bersama casis dapat langsung meninggalkan area Sekolah.</p>
                                     <p class="mt-2">Terimakasih<br><strong>Panitia SPMB 2027</strong></p>
@@ -222,7 +222,7 @@
                             <div>
 
                                 <p class="text-sm text-gray-900 mb-3">
-                                    Terima kasih <strong>{{ $pendaftaran->dataPribadi->nama_lengkap ?? $pendaftaran->user->name }}</strong> atas partisipasi Ananda dalam proses seleksi tahap 1 di SMA Negeri Taruna Nala Jawa Timur. <br>
+                                    Terima kasih <strong>{{ $pendaftaran->dataPribadi?->nama_lengkap ?? $pendaftaran->user?->name ?? '-' }}</strong> atas partisipasi Ananda dalam proses seleksi tahap 1 di SMA Negeri Taruna Nala Jawa Timur. <br>
                                     Setelah melalui proses seleksi yang ketat, dengan berat hati kami sampaikan bahwa Ananda belum berhasil lolos ke tahap berikutnya. <br>
                                     Kami mengapresiasi usaha dan dedikasi Ananda selama proses seleksi ini. Jangan berkecil hati, teruslah berusaha dan tingkatkan kemampuan untuk kesempatan di masa depan. <br>
                                     Semoga sukses selalu menyertai langkah Ananda ke depan. Terima kasih telah memilih SMA Negeri Taruna Nala Jawa Timur sebagai salah satu pilihan pendidikan Ananda. (Panitia SPMB SMANTARNALA Tahun 2027)<br>

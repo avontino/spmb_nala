@@ -24,19 +24,8 @@ class ListPenerimaans extends ListRecords
                 ->label('Download Template')
                 ->icon('heroicon-o-arrow-down-tray')
                 ->color('info')
-                ->action(function () {
-                    $filePath = public_path('files/template-penerimaan.xlsx');
-
-                    if (!file_exists($filePath)) {
-                        Notification::make()
-                            ->title('Template tidak ditemukan')
-                            ->danger()
-                            ->send();
-                        return;
-                    }
-
-                    return response()->download($filePath);
-                }),
+                ->url(fn () => asset('files/template-penerimaan.xlsx'))
+                ->openUrlInNewTab(),
 
             Actions\Action::make('importExcel')
                 ->label('Import Excel')

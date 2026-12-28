@@ -24,14 +24,7 @@ class ListPendaftarans extends ListRecords
                 ->action(fn () => $this->redirect($this->getResource()::getUrl('index'))),
             Actions\Action::make('export')
                 ->label('Export')
-                ->action(function () {
-                    @set_time_limit(300);
-                    @ini_set('memory_limit', '512M');
-
-                    $fileName = 'pendaftaran_' . now()->format('Y-m-d_His') . '.xlsx';
-
-                    return Excel::download(new PendaftaranExport, $fileName);
-                })
+                ->url(fn () => route('exports.pendaftaran'))
                 ->icon('heroicon-o-document-arrow-down'),
         ];
     }

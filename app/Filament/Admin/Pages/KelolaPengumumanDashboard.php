@@ -134,9 +134,13 @@ class KelolaPengumumanDashboard extends Page implements HasForms
                     ]),
 
                 Section::make('Pengaturan Pengumuman Seleksi Tahap 1 (Peserta LOLOS)')
-                    ->description('Tanggal pelaksanaan dan link grup WhatsApp yang otomatis tampil pada kotak pengumuman siswa yang dinyatakan LOLOS Seleksi Tahap 1.')
+                    ->description('Atur kapan hasil Seleksi Tahap 1 mulai ditampilkan ke siswa, serta tanggal dan link grup WhatsApp untuk peserta yang LOLOS.')
                     ->columns(2)
                     ->schema([
+                        Toggle::make('tahap1_result_published')
+                            ->label('Tampilkan Hasil Seleksi Tahap 1 ke Dashboard Siswa')
+                            ->helperText('Matikan saat admin masih mengimpor/memeriksa data agar hasil tidak bocor lebih awal. Aktifkan saat jam pengumuman tiba.')
+                            ->columnSpanFull(),
                         TextInput::make('tahap2_tanggal')
                             ->label('Tanggal Seleksi Tahap 2')
                             ->placeholder('Contoh: 5-10 Januari 2027')

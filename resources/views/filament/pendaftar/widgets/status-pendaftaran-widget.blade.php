@@ -6,6 +6,7 @@
         $user = auth()->user();
         $penerimaanTahap2 = $pendaftaran?->penerimaanTahap2;
         $dashboardContent = \App\Models\AppSetting::getPendaftarDashboardContent();
+        $tahap1Published = ! empty($dashboardContent['tahap1_result_published']);
         $tahap2Tanggal = filled($dashboardContent['tahap2_tanggal'] ?? null) ? $dashboardContent['tahap2_tanggal'] : '5-10 Januari 2027';
         $tahap2WaUrl = $dashboardContent['tahap2_whatsapp_url'] ?? '';
 
@@ -61,8 +62,8 @@
             <x-status-penerimaan-tahap2 :penerimaanTahap2="$penerimaanTahap2" :pendaftaran="$pendaftaran" />
         @endif
 
-        {{-- Section Status Penerimaan Tahap 1 (sembunyikan jika sudah ada tahap 2) --}}
-        @if($pendaftaran && $pendaftaran->penerimaan && !$penerimaanTahap2)
+        {{-- Section Status Penerimaan Tahap 1 (sembunyikan jika sudah ada tahap 2 atau belum dipublish admin) --}}
+        @if($tahap1Published && $pendaftaran && $pendaftaran->penerimaan && !$penerimaanTahap2)
             @if($pendaftaran->penerimaan->status === 'lolos')
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl p-6 shadow-lg">
                     {{-- Section Penerimaan Lolos --}}
@@ -212,7 +213,7 @@
 
         @if($pendaftaran)
             {{-- Status Pendaftaran --}}
-            @if(!$penerimaanTahap2 && !$pendaftaran->penerimaan)
+            @if(!$penerimaanTahap2 && (!$pendaftaran->penerimaan || !$tahap1Published))
             <div id="status-pendaftaran" class="bg-white dark:bg-gray-800 rounded-lg border-2 border-gray-200 dark:border-gray-700 p-6 shadow-lg scroll-mt-4">
                 
                 <div class="flex items-center gap-3 mb-4">

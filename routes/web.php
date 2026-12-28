@@ -150,6 +150,12 @@ Route::middleware(['auth'])->group(function () {
             abort(403, 'Anda belum memiliki data penerimaan.');
         }
 
+        // Validasi: Pengumuman tahap 1 harus sudah diaktifkan admin
+        $dashboardContent = \App\Models\AppSetting::getPendaftarDashboardContent();
+        if (empty($dashboardContent['tahap1_result_published'])) {
+            abort(403, 'Pengumuman seleksi tahap 1 belum dibuka.');
+        }
+
         // Validasi: Status penerimaan harus "lolos"
         if ($pendaftaran->penerimaan->status !== 'lolos') {
             abort(403, 'Maaf, file panduan hanya dapat diakses oleh peserta yang dinyatakan lolos seleksi tahap 1.');

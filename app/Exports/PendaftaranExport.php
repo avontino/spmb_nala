@@ -6,15 +6,10 @@ use App\Models\Pendaftaran;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
-use Maatwebsite\Excel\Concerns\ShouldAutoSize;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Maatwebsite\Excel\Concerns\WithColumnFormatting;
-use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
-use Maatwebsite\Excel\Concerns\WithChunkReading;
 
-class PendaftaranExport extends StringValueBinder implements FromQuery, WithHeadings, WithMapping, ShouldAutoSize, ShouldQueue, WithCustomValueBinder, WithChunkReading
+class PendaftaranExport extends StringValueBinder implements FromQuery, WithHeadings, WithMapping, WithCustomValueBinder
 {
     /**
      * Number of times the job may be attempted.
@@ -158,11 +153,11 @@ class PendaftaranExport extends StringValueBinder implements FromQuery, WithHead
     {
         return [
             $pendaftaran->nomor_pendaftaran,
-            $pendaftaran->user->name,
-            (string) $pendaftaran->user->nik,
-            (string) $pendaftaran->user->nokk,
-            (string) $pendaftaran->user->nisn,
-            $pendaftaran->user->email,
+            $pendaftaran->user?->name ?? '-',
+            (string) ($pendaftaran->user?->nik ?? '-'),
+            (string) ($pendaftaran->user?->nokk ?? '-'),
+            (string) ($pendaftaran->user?->nisn ?? '-'),
+            $pendaftaran->user?->email ?? '-',
             $pendaftaran->submitted_at ?? '-',
             ucwords(str_replace('_', ' ', $pendaftaran->status)),
             $pendaftaran->latestVerifikasi ? ucwords(str_replace('_', ' ', $pendaftaran->latestVerifikasi->status)) : 'Belum Diverifikasi',
@@ -248,15 +243,4 @@ class PendaftaranExport extends StringValueBinder implements FromQuery, WithHead
             $pendaftaran->dokumenPendukung ? ($pendaftaran->dokumenPendukung->file_transkrip_prestasi ? 'ada' : 'tidak') : null,
         ];
     }
-
-    /**
-     * Define the chunk size for reading data
-     *
-     * @return int
-     */
-    public function chunkSize(): int
-    {
-        return 500;
-    }
-
 }

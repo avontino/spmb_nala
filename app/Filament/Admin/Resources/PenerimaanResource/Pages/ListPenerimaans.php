@@ -44,20 +44,21 @@ class ListPenerimaans extends ListRecords
                         ->helperText('Format: .xlsx atau .xls (maksimal 5MB)'),
                 ])
                 ->action(function (array $data) {
+                    @set_time_limit(300);
+                    @ini_set('memory_limit', '512M');
+
                     try {
                         $file = $data['file'];
                         $importId = uniqid('import_', true);
                         $userId = auth()->id();
 
-                        // Langsung import menggunakan PenerimaanImport
-                        // Karena implement ShouldQueue, akan otomatis jadi queue job
                         $import = new PenerimaanImport($importId, $userId);
 
                         Excel::import($import, $file);
 
                         Notification::make()
-                            ->title('Import dimulai')
-                            ->body('Import data sedang diproses di background. Anda akan menerima notifikasi ketika selesai.')
+                            ->title('Import Excel Selesai')
+                            ->body("Berhasil diproses: {$import->inserted}, Gagal: {$import->failed}")
                             ->success()
                             ->send();
 

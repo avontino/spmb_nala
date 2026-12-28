@@ -161,11 +161,19 @@ Route::middleware(['auth'])->group(function () {
             abort(403, 'Maaf, file panduan hanya dapat diakses oleh peserta yang dinyatakan lolos seleksi tahap 1.');
         }
 
-        // Download file
-        $fileName = 'PENGUMUMAN_PPDB_SMAN_TARUNA_NALA_JAWA_TIMUR_TAHAP_I_TAHUN_AJARAN_2026_2027_&_LAMPIRAN_DENAH_KEDATANGAN.pdf';
-        // Path file panduan (simpan di storage/app/private/panduan)
-        // File TIDAK disimpan di public agar tidak bisa diakses langsung
-        $filePath = storage_path('app/private/'. $fileName);
+        // Download file (prioritas file upload dari Admin > fallback ke file lama)
+        $uploadedPanduan = $dashboardContent['tahap2_panduan_pdf'] ?? null;
+        if (is_array($uploadedPanduan)) {
+            $uploadedPanduan = reset($uploadedPanduan) ?: null;
+        }
+
+        if (filled($uploadedPanduan) && \Illuminate\Support\Facades\Storage::disk('local')->exists($uploadedPanduan)) {
+            $filePath = \Illuminate\Support\Facades\Storage::disk('local')->path($uploadedPanduan);
+            $fileName = 'Panduan-Seleksi-Tahap-2-SPMB-SMANTARNALA.pdf';
+        } else {
+            $fileName = 'PENGUMUMAN_PPDB_SMAN_TARUNA_NALA_JAWA_TIMUR_TAHAP_I_TAHUN_AJARAN_2026_2027_&_LAMPIRAN_DENAH_KEDATANGAN.pdf';
+            $filePath = storage_path('app/private/' . $fileName);
+        }
 
         // Validasi: File harus ada
         if (!file_exists($filePath)) {

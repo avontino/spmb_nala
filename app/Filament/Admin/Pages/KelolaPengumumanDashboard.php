@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Pages;
 
 use App\Models\AppSetting;
 use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Section;
@@ -154,6 +155,22 @@ class KelolaPengumumanDashboard extends Page implements HasForms
                             ->url()
                             ->maxLength(255)
                             ->nullable(),
+                        FileUpload::make('tahap2_panduan_pdf')
+                            ->label('File PDF Panduan Seleksi Tahap 2 (Opsional)')
+                            ->disk('local')
+                            ->directory('panduan-tahap2')
+                            ->acceptedFileTypes(['application/pdf'])
+                            ->maxSize(10240)
+                            ->nullable()
+                            ->helperText('Kosongkan jika belum ada file. Jika kosong dan file lama tidak ditemukan, tombol unduh akan otomatis disembunyikan (tanpa error 404). Maksimal 10MB.'),
+                        FileUpload::make('tahap2_denah_image')
+                            ->label('Gambar Skema Kedatangan / Denah (Opsional)')
+                            ->disk('public')
+                            ->directory('pengumuman-tahap2')
+                            ->image()
+                            ->maxSize(5120)
+                            ->nullable()
+                            ->helperText('Kosongkan untuk memakai gambar bawaan (images/denah.jpeg). Maksimal 5MB.'),
                     ]),
 
                 Section::make('Kontak Panitia di Dashboard')

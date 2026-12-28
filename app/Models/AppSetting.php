@@ -310,6 +310,8 @@ class AppSetting extends Model
             'tahap1_result_published' => false,
             'tahap2_tanggal' => '5-10 Januari 2027',
             'tahap2_whatsapp_url' => 'https://chat.whatsapp.com/F3jsM1HI5558FVRY8ubZFh',
+            'tahap2_panduan_pdf' => null,
+            'tahap2_denah_image' => null,
         ];
     }
 

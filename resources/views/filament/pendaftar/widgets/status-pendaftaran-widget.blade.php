@@ -10,6 +10,25 @@
         $tahap2Tanggal = filled($dashboardContent['tahap2_tanggal'] ?? null) ? $dashboardContent['tahap2_tanggal'] : '5-10 Januari 2027';
         $tahap2WaUrl = $dashboardContent['tahap2_whatsapp_url'] ?? '';
 
+        $legacyPanduanPath = storage_path('app/private/PENGUMUMAN_PPDB_SMAN_TARUNA_NALA_JAWA_TIMUR_TAHAP_I_TAHUN_AJARAN_2026_2027_&_LAMPIRAN_DENAH_KEDATANGAN.pdf');
+        $uploadedPanduan = $dashboardContent['tahap2_panduan_pdf'] ?? null;
+        if (is_array($uploadedPanduan)) {
+            $uploadedPanduan = reset($uploadedPanduan) ?: null;
+        }
+        $hasPanduanPdf = (filled($uploadedPanduan) && \Illuminate\Support\Facades\Storage::disk('local')->exists($uploadedPanduan))
+            || file_exists($legacyPanduanPath);
+
+        $uploadedDenah = $dashboardContent['tahap2_denah_image'] ?? null;
+        if (is_array($uploadedDenah)) {
+            $uploadedDenah = reset($uploadedDenah) ?: null;
+        }
+        $denahUrl = null;
+        if (filled($uploadedDenah) && \Illuminate\Support\Facades\Storage::disk('public')->exists($uploadedDenah)) {
+            $denahUrl = asset('storage/' . $uploadedDenah);
+        } elseif (file_exists(public_path('images/denah.jpeg'))) {
+            $denahUrl = asset('images/denah.jpeg');
+        }
+
         // ✅ GANTI DENGAN LINK WHATSAPP GROUP ANDA
         $whatsappGroupLink = 'https://chat.whatsapp.com/EpFXTPqpA12D7C7NOxVhSK';
         $whatsappGroupLink2 = 'https://chat.whatsapp.com/Ijw01R93Tya6927QCHazAT';
@@ -103,6 +122,7 @@
 
                             {{-- Download Buttons --}}
                             <div class="grid grid-cols-1">
+                                @if($hasPanduanPdf)
                                 <a href="{{ route('download-panduan-tahap-2') }}"
                                     class="flex items-center justify-center gap-2 px-4 py-3 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-lg transition shadow-md hover:shadow-lg">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,6 +130,7 @@
                                     </svg>
                                     Unduh Panduan Seleksi Tahap 2
                                 </a>
+                                @endif
                                 {{-- button untuk join grup whatsapp yang lolos tahap 1 --}}
                                 @if(filled($tahap2WaUrl))
                                 <a href="{{ $tahap2WaUrl }}"
@@ -138,11 +159,13 @@
                             </div>
                         </div>
 
+                        @if($denahUrl)
                         <div class="rounded-xl overflow-hidden border-2 border-gray-200">
-                            <img src="{{ asset('images/denah.jpeg') }}"
+                            <img src="{{ $denahUrl }}"
                                  alt="Skema Kedatangan Casis"
                                  class="w-full h-auto object-contain">
                         </div>
+                        @endif
 
                     </div>
                 </div>

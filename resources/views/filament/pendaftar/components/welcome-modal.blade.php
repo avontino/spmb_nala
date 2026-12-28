@@ -2,6 +2,9 @@
     $pendaftaran = \App\Models\Pendaftaran::with(['dataPribadi', 'dataSekolahAsal', 'penerimaan', 'penerimaanTahap2'])->where('user_id', auth()->id())->first();
     $user = auth()->user();
     $penerimaanTahap2 = $pendaftaran?->penerimaanTahap2;
+    $dashboardContent = \App\Models\AppSetting::getPendaftarDashboardContent();
+    $tahap1Published = ! empty($dashboardContent['tahap1_result_published']);
+    $tahap2Tanggal = filled($dashboardContent['tahap2_tanggal'] ?? null) ? $dashboardContent['tahap2_tanggal'] : '5-10 Januari 2027';
 @endphp
 
 <div
@@ -361,7 +364,7 @@
 
                         @if($pendaftaran)
                             {{-- STATUS PENERIMAAN --}}
-                            @if($pendaftaran->penerimaan)
+                            @if($tahap1Published && $pendaftaran->penerimaan)
                                 @if($pendaftaran->penerimaan->status === 'lolos')
                                     <div class="rounded-lg bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-300 p-4 shadow-sm">
                                         <div class="flex items-start gap-3 mb-3">
@@ -380,10 +383,10 @@
                                             </div>
                                         </div>
                                         <div class="text-sm text-green-900 space-y-2">
-                                            <p>Selamat <strong>{{ $pendaftaran->dataPribadi->nama_lengkap }}</strong>, Anda dinyatakan Lolos Seleksi Tahap 1.</p>
+                                            <p>Selamat <strong>{{ $pendaftaran->dataPribadi?->nama_lengkap ?? $user?->name }}</strong>, Anda dinyatakan Lolos Seleksi Tahap 1.</p>
                                             <ul class="list-disc list-inside space-y-1 ml-2">
                                                 <li>Lakukan pembayaran biaya seleksi tahap 2 melalui VA: <strong>{{ $pendaftaran->penerimaan->nomor_va }}</strong></li>
-                                                <li>Seleksi Tahap 2: <strong>5-10 Januari 2026</strong></li>
+                                                <li>Seleksi Tahap 2: <strong>{{ $tahap2Tanggal }}</strong></li>
                                                 <li><strong>{{ $pendaftaran->penerimaan->sesi }}</strong></li>
                                             </ul>
                                         </div>
@@ -408,7 +411,7 @@
                                             </div>
                                         </div>
                                         <div class="text-sm text-blue-900 space-y-2">
-                                            <p>Bapak Ibu Orang Tua / Wali Murid dari <strong>{{ $pendaftaran->dataPribadi->nama_lengkap }}</strong> dengan nomor pendaftaran <strong>{{ $pendaftaran->nomor_pendaftaran }}</strong>, kami mengundang kehadirannya untuk melaksanakan wawancara berkaitan dengan pendaftaran putra/putrinya di SMAN Taruna Nala Jawa Timur pada:</p>
+                                            <p>Bapak Ibu Orang Tua / Wali Murid dari <strong>{{ $pendaftaran->dataPribadi?->nama_lengkap ?? $user?->name }}</strong> dengan nomor pendaftaran <strong>{{ $pendaftaran->nomor_pendaftaran }}</strong>, kami mengundang kehadirannya untuk melaksanakan wawancara berkaitan dengan pendaftaran putra/putrinya di SMAN Taruna Nala Jawa Timur pada:</p>
                                             <p class="text-center font-bold text-blue-800 py-2 bg-blue-100 rounded-lg">{{ $pendaftaran->penerimaan->sesi_interview }}</p>
                                             <p>Wawancara hanya diwakili oleh 1 orangtua saja. Setelah sesi wawancara selesai, orangtua bersama casis dapat langsung meninggalkan area Sekolah.</p>
                                             <p class="mt-2">Terimakasih<br><strong>Panitia SPMB 2027</strong></p>

@@ -55,6 +55,8 @@ Route::middleware(['auth'])->group(function () {
 
         return response()->download($tmpPath, $fileName, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+            'Cache-Control' => 'no-store, no-cache, must-revalidate',
         ])->deleteFileAfterSend(true);
     })->name('exports.pendaftaran');
 

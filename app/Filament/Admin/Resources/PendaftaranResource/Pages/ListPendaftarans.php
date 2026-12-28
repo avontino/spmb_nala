@@ -25,6 +25,7 @@ class ListPendaftarans extends ListRecords
             Actions\Action::make('export')
                 ->label('Export')
                 ->url(fn () => route('exports.pendaftaran'))
+                ->openUrlInNewTab()
                 ->icon('heroicon-o-document-arrow-down'),
         ];
     }

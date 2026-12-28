@@ -27,34 +27,35 @@ Route::middleware(['auth'])->group(function () {
         @ini_set('memory_limit', '256M');
 
         $fileName = 'pendaftaran_' . now()->format('Y-m-d_His') . '.xlsx';
+        $tmpPath = tempnam(sys_get_temp_dir(), 'spmb_export_') . '.xlsx';
         $export = new \App\Exports\PendaftaranExport();
 
-        return response()->streamDownload(function () use ($export) {
-            $writer = new \OpenSpout\Writer\XLSX\Writer();
-            $writer->openToFile('php://output');
+        $writer = new \OpenSpout\Writer\XLSX\Writer();
+        $writer->openToFile($tmpPath);
 
-            $writer->addRow(\OpenSpout\Common\Entity\Row::fromValues($export->headings()));
+        $writer->addRow(\OpenSpout\Common\Entity\Row::fromValues($export->headings()));
 
-            $export->query()->orderBy('id')->chunk(250, function ($rows) use ($writer, $export) {
-                foreach ($rows as $row) {
-                    $mapped = array_map(function ($value) {
-                        if ($value instanceof \DateTimeInterface) {
-                            return $value->format('Y-m-d H:i:s');
-                        }
-                        if (is_bool($value) || is_int($value) || is_float($value) || is_null($value)) {
-                            return $value;
-                        }
-                        return (string) $value;
-                    }, $export->map($row));
+        $export->query()->orderBy('id')->chunk(250, function ($rows) use ($writer, $export) {
+            foreach ($rows as $row) {
+                $mapped = array_map(function ($value) {
+                    if ($value instanceof \DateTimeInterface) {
+                        return $value->format('Y-m-d H:i:s');
+                    }
+                    if (is_bool($value) || is_int($value) || is_float($value) || is_null($value)) {
+                        return $value;
+                    }
+                    return (string) $value;
+                }, $export->map($row));
 
-                    $writer->addRow(\OpenSpout\Common\Entity\Row::fromValues($mapped));
-                }
-            });
+                $writer->addRow(\OpenSpout\Common\Entity\Row::fromValues($mapped));
+            }
+        });
 
-            $writer->close();
-        }, $fileName, [
+        $writer->close();
+
+        return response()->download($tmpPath, $fileName, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        ]);
+        ])->deleteFileAfterSend(true);
     })->name('exports.pendaftaran');
 
     Route::get('/exports/download/{file}', function ($file) {

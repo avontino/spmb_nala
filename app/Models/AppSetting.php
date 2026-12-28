@@ -307,6 +307,8 @@ class AppSetting extends Model
             'contact_phone' => '0341-2993222',
             'contact_email' => 'info@smantarunajatim.sch.id',
             'contact_whatsapp' => '081313085908',
+            'tahap2_tanggal' => '5-10 Januari 2027',
+            'tahap2_whatsapp_url' => 'https://chat.whatsapp.com/F3jsM1HI5558FVRY8ubZFh',
         ];
     }
 

@@ -133,6 +133,25 @@ class KelolaPengumumanDashboard extends Page implements HasForms
                             ->itemLabel(fn (array $state): ?string => $state['title'] ?? null),
                     ]),
 
+                Section::make('Pengaturan Pengumuman Seleksi Tahap 1 (Peserta LOLOS)')
+                    ->description('Tanggal pelaksanaan dan link grup WhatsApp yang otomatis tampil pada kotak pengumuman siswa yang dinyatakan LOLOS Seleksi Tahap 1.')
+                    ->columns(2)
+                    ->schema([
+                        TextInput::make('tahap2_tanggal')
+                            ->label('Tanggal Seleksi Tahap 2')
+                            ->placeholder('Contoh: 5-10 Januari 2027')
+                            ->helperText('Ditampilkan di kalimat: "...Seleksi Tahap 2 di SMA Negeri Taruna Nala Jawa Timur pada tanggal [isian ini]."')
+                            ->maxLength(120)
+                            ->required(),
+                        TextInput::make('tahap2_whatsapp_url')
+                            ->label('Link Grup WhatsApp Tahap 2')
+                            ->placeholder('https://chat.whatsapp.com/...')
+                            ->helperText('Link tujuan tombol "Gabung Grup WhatsApp Tahap 2" untuk siswa yang LOLOS.')
+                            ->url()
+                            ->maxLength(255)
+                            ->nullable(),
+                    ]),
+
                 Section::make('Kontak Panitia di Dashboard')
                     ->columns(2)
                     ->schema([

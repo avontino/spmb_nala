@@ -100,9 +100,16 @@ class PenerimaanImport implements ToCollection, WithHeadingRow, WithValidation, 
         }
 
         $excelNama = strtolower(preg_replace('/\s+/', ' ', trim((string) ($row['nama'] ?? ''))));
-        $dbNama = strtolower(preg_replace('/\s+/', ' ', trim((string) ($pendaftaran->dataPribadi?->nama_lengkap ?? $pendaftaran->user?->name ?? ''))));
-        if ($excelNama !== '' && $dbNama !== '' && $excelNama !== $dbNama) {
-            return false;
+        $namaPribadi = strtolower(preg_replace('/\s+/', ' ', trim((string) ($pendaftaran->dataPribadi?->nama_lengkap ?? ''))));
+        $namaUser = strtolower(preg_replace('/\s+/', ' ', trim((string) ($pendaftaran->user?->name ?? ''))));
+
+        if ($excelNama !== '' && ($namaPribadi !== '' || $namaUser !== '')) {
+            $matchesPribadi = $namaPribadi !== '' && $excelNama === $namaPribadi;
+            $matchesUser = $namaUser !== '' && $excelNama === $namaUser;
+
+            if (! $matchesPribadi && ! $matchesUser) {
+                return false;
+            }
         }
 
         $excelNisn = trim((string) ($row['nisn'] ?? ''));

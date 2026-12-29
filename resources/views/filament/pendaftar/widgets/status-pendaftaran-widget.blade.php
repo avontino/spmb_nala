@@ -143,6 +143,16 @@
                                     Gabung Grup WhatsApp Tahap 2
                                 </a>
                                 @endif
+                                {{-- button cetak bukti pendaftaran bagi peserta lolos --}}
+                                <a href="{{ route('cetak-pendaftaran', ['record' => $pendaftaran->id]) }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition shadow-md hover:shadow-lg mt-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                                    </svg>
+                                    Cetak Bukti Pendaftaran
+                                </a>
                             </div>
 
                         </div>

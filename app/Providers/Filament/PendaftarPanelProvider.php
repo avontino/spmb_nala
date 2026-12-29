@@ -242,6 +242,15 @@ class PendaftarPanelProvider extends PanelProvider
                 ->url(fn () => PendaftaranResource::getUrl('index'));
         }
 
+        // Saat pendaftaran ditutup, tetap tampilkan menu "Cetak Bukti Pendaftaran" bagi pendaftar yang sudah submit/disetujui
+        if ($isClosed && $pendaftaran && $pendaftaran->canPrintProof()) {
+            $menuItems[] = NavigationItem::make('Cetak Bukti Pendaftaran')
+                ->icon('heroicon-o-printer')
+                ->isActiveWhen(fn () => request()->routeIs('filament.pendaftar.resources.pendaftarans.cetak-bukti'))
+                ->badge('Tersedia', 'success')
+                ->url(fn () => PendaftaranResource::getUrl('cetak-bukti', ['record' => $pendaftaran]));
+        }
+
         $groups[] = NavigationGroup::make('Menu Utama')
             ->items($menuItems);
 
